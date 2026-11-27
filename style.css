@@ -1,283 +1,71 @@
-/* ── Reset & Variables ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --text:       #222;
-  --text-2:     #555;
-  --link:       #2a6ab5;
-  --arrow:      #c0392b;
-  --border:     #ddd;
-  --head-bg:    #f5f5f5;
-  --bg:         #fff;
-  --accent:     #2563eb;
-  --accent-bg:  #eff6ff;
-  --accent-bd:  #bfdbfe;
-  --max:        1040px;
-  --side:       310px;
+  --text: #222;
+  --text-2: #666;
+  --link: #2a6ab5;
+  --award: #c0392b;
+  --border: #e3e3e3;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--text);
-  background: var(--bg);
+  background: #fff;
 }
 
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-.page {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 1.75rem 1.5rem 1rem;
-}
+.page { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
 
-/* ── Header ── */
-.top {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 2rem;
-  align-items: start;
-  margin-bottom: 1.25rem;
-}
+/* Header */
+.top { display: flex; align-items: center; gap: 1.75rem; margin-bottom: 1.75rem; }
+.photo { width: 150px; height: 190px; object-fit: cover; object-position: 50% 8%; border-radius: 4px; flex-shrink: 0; }
+.id h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: .4rem; }
+.id p { color: var(--text-2); font-size: 15px; }
+.icons { margin-top: .6rem; font-size: 1.25rem; }
+.icons a { color: var(--text-2); margin-right: .9rem; }
+.icons a:hover { color: var(--link); text-decoration: none; }
 
-.photo {
-  width: 190px;
-  height: 240px;
-  object-fit: cover;
-  object-position: 50% 8%;
-  border-radius: 4px;
-  display: block;
-}
+section p { margin-bottom: .8rem; }
+.job { padding-left: .8rem; border-left: 3px solid var(--link); }
+.nav { color: var(--text-2); margin-bottom: 0; }
 
-.id h1 {
-  font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: .01em;
-  margin: .4rem 0 .9rem;
-}
+hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 
-.id, .contact { font-size: 14.5px; line-height: 1.65; }
+h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .8rem; padding-bottom: .25rem; border-bottom: 1px solid var(--border); }
+#news h2 { margin-top: 0; }
+h2 .aside { font-size: .85rem; font-weight: 400; color: var(--text-2); }
 
-.contact { padding-top: 3.1rem; }
+.award { color: var(--award); font-weight: 700; }
 
-.jump {
-  margin-top: .9rem;
-  padding-top: .6rem;
-  border-top: 1px solid var(--border);
-  font-size: 13.5px;
-}
-
-/* ── Job market ── */
-.job-market {
-  position: relative;
-  margin-bottom: 1.25rem;
-  padding: .8rem 1rem .8rem 1.15rem;
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-bd);
-  border-radius: 4px;
-  font-size: 14px;
-  color: var(--text-2);
-}
-
-.job-market::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--accent);
-  border-radius: 4px 0 0 4px;
-}
-
-.job-market strong { color: #1d4ed8; font-weight: 600; }
-
-.job-market-title {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  font-weight: 700;
-  color: #1d4ed8;
-  margin-bottom: .25rem;
-}
-
-.job-market-pulse {
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: job-market-pulse 1.8s infinite;
-}
-
-@keyframes job-market-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, .5); }
-  70%  { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .job-market-pulse { animation: none; }
-}
-
-.job-market-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin-top: .55rem;
-}
-
-.job-market-cta a {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: .3rem .8rem;
-  border-radius: 20px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-
-.job-market-cta a + a {
-  background: #fff;
-  color: #1d4ed8;
-  border-color: var(--accent-bd);
-}
-
-.job-market-cta a:hover { text-decoration: none; filter: brightness(.95); }
-
-/* ── Two-column layout: panels left, News sidebar right ── */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--side);
-  column-gap: 1.25rem;
-  align-items: start;
-}
-
-.layout > .panel { grid-column: 1; }
-
-.layout > .news {
-  grid-column: 2;
-  grid-row: 1 / span 4;
-  position: sticky;
-  top: 1rem;
-}
-
-/* ── Panels ── */
-.panel {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  margin-bottom: 1.25rem;
-  background: var(--bg);
-  scroll-margin-top: 1rem;
-}
-
-.panel-heading {
-  font-size: 15.5px;
-  font-weight: 700;
-  padding: .6rem 1rem;
-  background: var(--head-bg);
-  border-bottom: 1px solid var(--border);
-  border-radius: 4px 4px 0 0;
-}
-
-.panel-heading .aside { font-weight: 400; font-size: 13.5px; color: var(--text-2); }
-
-.panel-body { padding: .9rem 1rem; }
-
-.panel-body > p { margin-bottom: .7rem; }
-.panel-body > p:last-child { margin-bottom: 0; }
-
-/* ── Research ── */
-.research-threads { margin: 0 0 .7rem 1.2rem; }
-.research-threads li { margin-bottom: .4rem; }
-.research-interests { font-size: 14px; color: var(--text-2); }
-
-/* ── News ── */
-.news .panel-body {
-  max-height: calc(100vh - 6rem);
-  overflow-y: auto;
-}
-
+/* News */
 .news-list { list-style: none; }
+.news-list li { position: relative; padding-left: 3.5rem; margin-bottom: .55rem; font-size: 15px; }
+.nd { position: absolute; left: 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
-.news-list li {
-  font-size: 13.5px;
-  line-height: 1.45;
-  padding: .5rem 0;
-  border-bottom: 1px solid #eee;
-}
-
-.news-list li:first-child { padding-top: 0; }
-.news-list li:last-child { border-bottom: none; padding-bottom: 0; }
-
-.nd {
-  display: block;
-  font-weight: 700;
-  font-size: 12.5px;
-  color: var(--arrow);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Publications ── */
-.pub {
-  font-size: 14.5px;
-  line-height: 1.55;
-  margin-bottom: .95rem;
-}
-
-.pub b { color: #000; }
-
-.arrow { color: var(--arrow); font-weight: 700; }
-
-.pub > a { font-weight: 600; }
-
+/* Publications */
+.pub { margin-bottom: 1rem; font-size: 15px; line-height: 1.5; }
+.pub a { font-weight: 400; }
+.pub a:first-of-type { font-weight: 600; }
 .venue { color: var(--text-2); font-style: italic; }
 
-.award { color: #c0392b; font-weight: 700; }
+.more summary { cursor: pointer; color: var(--link); margin: .4rem 0 .8rem; }
+.more[open] summary { margin-bottom: 1rem; }
 
-.pub-more summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--link);
-  margin-bottom: .8rem;
-}
+/* Service */
+.svc-label { font-weight: 700; margin: .7rem 0 0 !important; }
+.svc-list { padding-left: 1.2rem; font-size: 15px; }
 
-.pub-more:not([open]) summary { margin-bottom: 0; }
-
-/* ── Academic Service ── */
-.svc-label { font-weight: 700; margin-top: .6rem; }
-.svc-label:first-child { margin-top: 0; }
-.svc-list { padding-left: 1.2rem; margin-top: .15rem; }
-.svc-list li { font-size: 14px; margin-bottom: .12rem; }
-
-/* ── Footer ── */
-footer {
-  text-align: center;
-  font-size: 13px;
-  color: var(--text-2);
-  padding: .5rem 0 1rem;
-}
-
+footer { text-align: center; font-size: 13px; color: var(--text-2); margin-top: 2.5rem; }
 footer a { color: var(--text-2); }
 
-/* ── Responsive ── */
-@media (max-width: 960px) {
-  .top { grid-template-columns: auto 1fr; }
-  .contact { grid-column: 1 / -1; padding-top: 0; }
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .layout > .news { grid-column: 1; grid-row: auto; position: static; }
-  .news .panel-body { max-height: 22rem; }
-}
-
-@media (max-width: 600px) {
-  .page { padding: 1rem 16px; }
-  .top { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
-  .photo { margin: 0 auto; width: 170px; height: 215px; }
-  .id h1 { margin-top: 0; font-size: 1.6rem; }
-  .contact { text-align: left; }
+@media (max-width: 560px) {
+  .top { flex-direction: column; text-align: center; }
+  .page { padding-top: 1.5rem; }
 }
