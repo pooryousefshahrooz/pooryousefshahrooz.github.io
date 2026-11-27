@@ -28,9 +28,7 @@ a:hover { text-decoration: underline; }
 .photo { width: 150px; height: 190px; object-fit: cover; object-position: 50% 8%; border-radius: 4px; flex-shrink: 0; }
 .id h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: .4rem; }
 .id p { color: var(--text-2); font-size: 15px; }
-.icons { margin-top: .6rem; font-size: 1.25rem; }
-.icons a { color: var(--text-2); margin-right: .9rem; }
-.icons a:hover { color: var(--link); text-decoration: none; }
+.icons { margin-top: .5rem; font-size: 15px; }
 
 section p { margin-bottom: .8rem; }
 .job { padding-left: .8rem; border-left: 3px solid var(--link); }
@@ -69,3 +67,6 @@ footer a { color: var(--text-2); }
   .top { flex-direction: column; text-align: center; }
   .page { padding-top: 1.5rem; }
 }
+
+.viewall { margin-top: .4rem; }
+.back { margin-bottom: 1.5rem; }
